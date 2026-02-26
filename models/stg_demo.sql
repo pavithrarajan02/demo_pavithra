@@ -7,7 +7,7 @@
 
 select 
 id,
-init(name),
-upper(role),
-to_date(joining_date)
+INITCAP(name) as name,
+upper(role) as role,
+to_date(joining_date,'DD-MM-YYYY') as joining_date
 from {{ ref('Demo_seed') }}
